@@ -1,0 +1,125 @@
+{
+  "project_name": "BVG Germany",
+  "theme": "light",
+  "archetype": "4 (Swiss & High-Contrast)",
+  "design_philosophy": "Premium, corporate, modern, high-trust. Siemens/SAP-level minimalistic precision. Function-first, utilizing a 'Swiss Brutalist' geometric approach with clean 1px borders, subtle soft backgrounds, and strong typographic hierarchy to convey global authority.",
+  "colors": {
+    "background": "#FFFFFF",
+    "surface_light": "#F8F9FA",
+    "surface_glass": "rgba(255, 255, 255, 0.85)",
+    "primary": "#0A1F44",
+    "primary_hover": "#0F2D63",
+    "accent": "#0055FF",
+    "text_main": "#0A1F44",
+    "text_muted": "#475569",
+    "border": "#E2E8F0",
+    "success": "#059669"
+  },
+  "typography": {
+    "heading_font": "Outfit",
+    "body_font": "IBM Plex Sans",
+    "scales": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tighter text-[#0A1F44]",
+      "h2": "text-3xl sm:text-4xl font-semibold tracking-tight text-[#0A1F44]",
+      "h3": "text-xl sm:text-2xl font-medium text-[#0A1F44]",
+      "h4": "text-lg font-medium text-[#0A1F44]",
+      "body": "text-base text-[#475569] leading-relaxed",
+      "overline": "text-sm font-semibold tracking-[0.2em] uppercase text-[#0055FF]"
+    }
+  },
+  "layout_and_spacing": {
+    "spacing_scale": "Use generous paddings (py-16, py-24) for macro-sections. Internal card paddings should be p-8.",
+    "grid_system": "Bento 'Control Room' for technical/process sections (grid-cols-1 md:grid-cols-3 lg:grid-cols-4). Swiss Grid for marketing sections (asymmetric layouts, 12-col base).",
+    "borders": "Emphasize structural grid visibility with 1px solid borders (border-[#E2E8F0]).",
+    "radius": "Minimal. Use rounded-none or rounded-sm (max 4px) to maintain a sharp, corporate Siemens/SAP vibe."
+  },
+  "components": {
+    "Header": {
+      "style": "Sticky top, z-50, crystal glassmorphism (backdrop-blur-xl bg-white/85) with a 1px solid bottom border (border-b border-[#E2E8F0]).",
+      "elements": "Logo (BVG Germany), Desktop Nav links, EN/DE Language toggle (Shadcn Select or pure buttons), CTA (Primary Button)."
+    },
+    "Hero": {
+      "layout": "Cinematic split or layered overlay. Use the generated abstract network image as background with a dark overlay (bg-[#0A1F44]/80) OR use it in a structured right-column if split layout.",
+      "content": "Overline: 'INDIA TO GERMANY'. H1: 'Connecting Skilled Talent from India to Germany'. CTAs: 'Hire Talent' (Solid Primary) and 'Apply for Opportunities' (Outline/Ghost)."
+    },
+    "About_Section": {
+      "layout": "Asymmetric 2-column grid. Left: Text content. Right: Corporate building image.",
+      "content": "Mention leadership: Sachin Gundre (Germany Lead), under CEO Rupal Sinha and VP Ajay Kumar Raina. Focus on trust and international scale."
+    },
+    "Services_Cards": {
+      "layout": "3-column grid (grid-cols-1 md:grid-cols-3).",
+      "card_style": "Flat surface (#F8F9FA), 1px border, no shadow by default, subtle shadow on hover with a 2px accent bottom border on hover.",
+      "items": [
+        "Recruitment & Talent Sourcing",
+        "Training & Language Preparation",
+        "Workforce Deployment & Lifecycle Management"
+      ]
+    },
+    "Process_Flow": {
+      "layout": "Horizontal scrollable or vertical stepped timeline.",
+      "style": "Technical look. Nodes connected by 1px lines. 6 Steps: Registration -> Screening -> Training -> Matching -> Interview -> Visa & Deployment."
+    },
+    "Technology_Showcase": {
+      "layout": "Bento grid (Mode B). Feature the generated dashboard image.",
+      "content": "Highlight 'End-to-End Workforce Management System'. Show the precision of the deployment lifecycle."
+    },
+    "Dual_Target_Sections": {
+      "layout": "Two distinct sections or a side-by-side split.",
+      "employer_side": "Focus on German employers. Darker theme block or strict white/grey. Includes Shadcn form for inquiries.",
+      "candidate_side": "Focus on Indian candidates (Nursing, MEP, Housekeeping). Lighter theme block. Includes Shadcn form for applications."
+    },
+    "Footer": {
+      "style": "Deep dark blue (#0A1F44) background, white text. Clean grid.",
+      "content": "Links, Addresses (India HQ & Germany Office), Copyright."
+    }
+  },
+  "forms_and_interactivity": {
+    "libraries_to_use": "Shadcn UI (Input, Textarea, Select, Button, Form), Framer Motion (for timeline and scroll fades).",
+    "employer_form": "Fields: Company Name, Contact Person, Email, Roles Needed (Select).",
+    "candidate_form": "Fields: Full Name, Email, Profession (Select: Nurse, MEP, Housekeeping), Resume/CV Link."
+  },
+  "motion_and_interactions": {
+    "hover_states": "Buttons translate-y-[-2px] with increased shadow. Nav links get a 1px bottom underline expansion.",
+    "scroll_animations": "Use framer-motion for simple 'fade-in-up' (initial opacity 0, y 20) on section containers. No excessive bouncy animations."
+  },
+  "icons": {
+    "library": "@phosphor-icons/react",
+    "style": "Weight 'regular' or 'light'. Consistent stroke widths. Professional and sharp."
+  },
+  "image_urls": {
+    "hero_background": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/d19ff5a4-8103-44b1-9f40-4d7e0d8b64bb/images/28c290d1e7078df81d7bf07038d12348d6d9f5d8742345c04cf51567ed59bd52.png",
+      "description": "Abstract minimalist corporate background connecting India and Germany (16:9). Use as hero background or hero visual."
+    },
+    "dashboard_mockup": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/d19ff5a4-8103-44b1-9f40-4d7e0d8b64bb/images/fffc09861d764ab75bfaf53ec29da05ab84896fa064431c636054a3add920212.png",
+      "description": "Premium minimalist B2B dashboard UI. Use in the Platform/Technology section."
+    },
+    "corporate_office": {
+      "url": "https://images.pexels.com/photos/17872188/pexels-photo-17872188.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Low angle shot of modern glass office building. Use in About BVG Germany section."
+    },
+    "nursing_professional": {
+      "url": "https://images.pexels.com/photos/35724802/pexels-photo-35724802.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Female nurse in hospital corridor. Use in Candidate section or Services section."
+    },
+    "mep_engineers": {
+      "url": "https://images.unsplash.com/photo-1581092446327-9b52bd1570c2?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "description": "Engineers meeting. Use for MEP/Technical candidate representation."
+    },
+    "business_meeting": {
+      "url": "https://images.pexels.com/photos/31379836/pexels-photo-31379836.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Illuminated office windows in a modern London building at night. Use as background for Employers section."
+    }
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the color palette. Backgrounds should be white or #F8F9FA. Use the primary dark blue (#0A1F44) for prominent headings, footer, and primary CTA buttons.",
+    "Do not use generic font 'Inter' for headings. Install and use 'Outfit' for headings and 'IBM Plex Sans' for body text via Google Fonts.",
+    "Build a highly structured, grid-based layout. Use 1px borders (border-[#E2E8F0]) heavily around cards and sections to emulate the SAP/Siemens technical UI.",
+    "Ensure all interactive elements have data-testid attributes (e.g., data-testid='apply-candidate-button').",
+    "For the hero section, overlay text on the provided abstract network background. Ensure contrast is accessible (WCAG AA). If the background is too light, add a dark gradient overlay.",
+    "Implement the 6-step process flow with clear visual nodes (using Framer Motion for smooth entrances).",
+    "Use Shadcn UI for forms, tabs, and buttons. Do not build forms from raw HTML inputs.",
+    "Ensure the EN/DE toggle is present in the header. (No actual translation functionality needed unless explicitly requested, but the UI element must exist)."
+  ]
+}
