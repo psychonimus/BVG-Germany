@@ -1,22 +1,24 @@
 import React, { useEffect, useState } from "react";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useLang } from "@/context/LangContext";
 import { Button } from "@/components/ui/button";
 import { Menu, X, ArrowRight } from "lucide-react";
 
 const NAV_ITEMS = [
-  { id: "about", key: "about" },
-  { id: "services", key: "services" },
-  { id: "process", key: "process" },
-  { id: "employers", key: "employers" },
-  { id: "candidates", key: "candidates" },
-  { id: "platform", key: "platform" },
-  { id: "contact", key: "contact" },
+  { to: "/about", key: "about", testId: "nav-about" },
+  { to: "/services", key: "services", testId: "nav-services" },
+  { to: "/process", key: "process", testId: "nav-process" },
+  { to: "/employers", key: "employers", testId: "nav-employers" },
+  { to: "/candidates", key: "candidates", testId: "nav-candidates" },
+  { to: "/platform", key: "platform", testId: "nav-platform" },
+  { to: "/contact", key: "contact", testId: "nav-contact" },
 ];
 
 export default function Header() {
   const { lang, setLang, t } = useLang();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -25,11 +27,7 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const scrollTo = (id) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-    setOpen(false);
-  };
+  const closeMenu = () => setOpen(false);
 
   return (
     <header
@@ -41,11 +39,7 @@ export default function Header() {
       }`}
     >
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
-        <button
-          onClick={() => scrollTo("top")}
-          data-testid="brand-logo"
-          className="flex items-center gap-2.5 group"
-        >
+        <Link to="/" data-testid="brand-logo" className="flex items-center gap-2.5 group">
           <span className="inline-flex items-center justify-center w-8 h-8 bg-[#0A1F44] text-white font-heading font-semibold text-sm tracking-tight">
             B
           </span>
@@ -57,18 +51,26 @@ export default function Header() {
               India · Deutschland
             </span>
           </span>
-        </button>
+        </Link>
 
         <nav className="hidden lg:flex items-center gap-7">
           {NAV_ITEMS.map((i) => (
-            <button
-              key={i.id}
-              onClick={() => scrollTo(i.id)}
-              data-testid={`nav-${i.id}`}
-              className="nav-link text-[13px] font-medium text-[#475569] hover:text-[#0A1F44] tracking-wide"
+            <NavLink
+              key={i.to}
+              to={i.to}
+              data-testid={i.testId}
+              className={({ isActive }) =>
+                `nav-link text-[13px] font-medium tracking-wide ${
+                  isActive ? "text-[#0A1F44]" : "text-[#475569] hover:text-[#0A1F44]"
+                }`
+              }
             >
-              {t.nav[i.key]}
-            </button>
+              {({ isActive }) => (
+                <span data-active={isActive ? "true" : "false"} className="nav-link">
+                  {t.nav[i.key]}
+                </span>
+              )}
+            </NavLink>
           ))}
         </nav>
 
@@ -99,7 +101,7 @@ export default function Header() {
 
           <Button
             data-testid="header-cta-hire"
-            onClick={() => scrollTo("contact")}
+            onClick={() => navigate("/contact")}
             className="hidden md:inline-flex bvg-btn-primary h-9 px-4 rounded-none bg-[#0A1F44] hover:bg-[#0F2D63] text-white text-[12px] font-medium tracking-[0.1em] uppercase"
           >
             {t.nav.hire} <ArrowRight className="ml-2 h-3.5 w-3.5" />
@@ -117,19 +119,21 @@ export default function Header() {
       </div>
 
       {open && (
-        <div
-          data-testid="mobile-menu"
-          className="lg:hidden bg-white border-t border-[#E2E8F0] px-6 py-4"
-        >
+        <div data-testid="mobile-menu" className="lg:hidden bg-white border-t border-[#E2E8F0] px-6 py-4">
           <div className="flex flex-col gap-2">
             {NAV_ITEMS.map((i) => (
-              <button
-                key={i.id}
-                onClick={() => scrollTo(i.id)}
-                className="text-left py-2 text-sm text-[#0A1F44] font-medium border-b border-[#E2E8F0]"
+              <NavLink
+                key={i.to}
+                to={i.to}
+                onClick={closeMenu}
+                className={({ isActive }) =>
+                  `text-left py-2 text-sm font-medium border-b border-[#E2E8F0] ${
+                    isActive ? "text-[#0055FF]" : "text-[#0A1F44]"
+                  }`
+                }
               >
                 {t.nav[i.key]}
-              </button>
+              </NavLink>
             ))}
             <div className="flex gap-2 pt-3">
               <button

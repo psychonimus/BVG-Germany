@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { useLang } from "@/context/LangContext";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Check } from "lucide-react";
@@ -11,10 +12,6 @@ const IMG2 =
 
 export default function Candidates() {
   const { t } = useLang();
-  const scrollTo = (id) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
 
   return (
     <section
@@ -77,13 +74,14 @@ export default function Candidates() {
             </ul>
 
             <div className="mt-10">
-              <Button
-                data-testid="candidate-cta-apply"
-                onClick={() => scrollTo("contact")}
-                className="bvg-btn-primary h-12 px-6 rounded-none bg-[#0A1F44] hover:bg-[#0F2D63] text-white text-[13px] font-medium tracking-[0.12em] uppercase"
-              >
-                {t.candidates.cta} <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
+              <Link to="/contact">
+                <Button
+                  data-testid="candidate-cta-apply"
+                  className="bvg-btn-primary h-12 px-6 rounded-none bg-[#0A1F44] hover:bg-[#0F2D63] text-white text-[13px] font-medium tracking-[0.12em] uppercase"
+                >
+                  {t.candidates.cta} <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </Link>
             </div>
           </motion.div>
         </div>

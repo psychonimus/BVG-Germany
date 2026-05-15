@@ -3,31 +3,16 @@ import "@/App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Toaster } from "sonner";
 import { LangProvider } from "@/context/LangContext";
-import Header from "@/components/sections/Header";
-import Hero from "@/components/sections/Hero";
-import About from "@/components/sections/About";
-import Services from "@/components/sections/Services";
-import ProcessFlow from "@/components/sections/ProcessFlow";
-import Employers from "@/components/sections/Employers";
-import Candidates from "@/components/sections/Candidates";
-import Platform from "@/components/sections/Platform";
-import Contact from "@/components/sections/Contact";
-import Footer from "@/components/sections/Footer";
-
-const Home = () => (
-  <main data-testid="home-page" className="bg-white text-[#0A1F44]">
-    <Header />
-    <Hero />
-    <About />
-    <Services />
-    <ProcessFlow />
-    <Employers />
-    <Candidates />
-    <Platform />
-    <Contact />
-    <Footer />
-  </main>
-);
+import Layout from "@/components/Layout";
+import HomePage from "@/pages/HomePage";
+import AboutPage from "@/pages/AboutPage";
+import ServicesPage from "@/pages/ServicesPage";
+import ProcessPage from "@/pages/ProcessPage";
+import EmployersPage from "@/pages/EmployersPage";
+import CandidatesPage from "@/pages/CandidatesPage";
+import PlatformPage from "@/pages/PlatformPage";
+import ContactPage from "@/pages/ContactPage";
+import NotFoundPage from "@/pages/NotFoundPage";
 
 function App() {
   return (
@@ -35,7 +20,17 @@ function App() {
       <div className="App">
         <BrowserRouter>
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route element={<Layout />}>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/services" element={<ServicesPage />} />
+              <Route path="/process" element={<ProcessPage />} />
+              <Route path="/employers" element={<EmployersPage />} />
+              <Route path="/candidates" element={<CandidatesPage />} />
+              <Route path="/platform" element={<PlatformPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Route>
           </Routes>
         </BrowserRouter>
         <Toaster position="top-right" richColors closeButton />

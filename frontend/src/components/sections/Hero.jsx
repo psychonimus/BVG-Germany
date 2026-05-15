@@ -1,8 +1,10 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { useLang } from "@/context/LangContext";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { getP } from "@/i18n_pages";
 
 const HERO_IMG =
   "https://static.prod-images.emergentagent.com/jobs/d19ff5a4-8103-44b1-9f40-4d7e0d8b64bb/images/28c290d1e7078df81d7bf07038d12348d6d9f5d8742345c04cf51567ed59bd52.png";
@@ -24,20 +26,15 @@ const Kpi = ({ value, label, delay }) => (
 );
 
 export default function Hero() {
-  const { t } = useLang();
-  const scrollTo = (id) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
+  const { t, lang } = useLang();
+  const p = getP(lang).home;
 
   return (
     <section
-      id="top"
       data-testid="hero-section"
       className="relative pt-28 lg:pt-32 pb-20 bvg-grid-bg overflow-hidden"
     >
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-        {/* Top marker */}
         <motion.div
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
@@ -51,7 +48,6 @@ export default function Hero() {
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-          {/* Left column: headline + ctas */}
           <div className="lg:col-span-7">
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
@@ -75,24 +71,25 @@ export default function Hero() {
               transition={{ duration: 0.7, delay: 0.25 }}
               className="mt-8 flex flex-wrap gap-3"
             >
-              <Button
-                data-testid="hero-cta-hire"
-                onClick={() => scrollTo("contact")}
-                className="bvg-btn-primary h-12 px-6 rounded-none bg-[#0A1F44] hover:bg-[#0F2D63] text-white text-[13px] font-medium tracking-[0.12em] uppercase"
-              >
-                {t.hero.ctaHire} <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-              <Button
-                data-testid="hero-cta-apply"
-                onClick={() => scrollTo("candidates")}
-                variant="outline"
-                className="h-12 px-6 rounded-none border-[#0A1F44] text-[#0A1F44] hover:bg-[#0A1F44] hover:text-white bg-transparent text-[13px] font-medium tracking-[0.12em] uppercase"
-              >
-                {t.hero.ctaApply} <ArrowUpRight className="ml-2 h-4 w-4" />
-              </Button>
+              <Link to="/contact">
+                <Button
+                  data-testid="hero-cta-hire"
+                  className="bvg-btn-primary h-12 px-6 rounded-none bg-[#0A1F44] hover:bg-[#0F2D63] text-white text-[13px] font-medium tracking-[0.12em] uppercase"
+                >
+                  {t.hero.ctaHire} <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </Link>
+              <Link to="/candidates">
+                <Button
+                  data-testid="hero-cta-apply"
+                  variant="outline"
+                  className="h-12 px-6 rounded-none border-[#0A1F44] text-[#0A1F44] hover:bg-[#0A1F44] hover:text-white bg-transparent text-[13px] font-medium tracking-[0.12em] uppercase"
+                >
+                  {t.hero.ctaApply} <ArrowUpRight className="ml-2 h-4 w-4" />
+                </Button>
+              </Link>
             </motion.div>
 
-            {/* KPIs */}
             <div className="mt-16 grid grid-cols-3 gap-6 max-w-2xl">
               <Kpi value="2,500+" label={t.hero.kpi1} delay={0.35} />
               <Kpi value="40+" label={t.hero.kpi2} delay={0.42} />
@@ -100,7 +97,6 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right column: visual */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
@@ -119,16 +115,12 @@ export default function Hero() {
                 </span>
               </div>
               <div className="absolute bottom-0 right-0 border-l border-t border-[#E2E8F0] bg-white/90 backdrop-blur-sm px-4 py-3">
-                <div className="text-[10px] tracking-[0.2em] uppercase text-[#475569]">
-                  Lifecycle
-                </div>
+                <div className="text-[10px] tracking-[0.2em] uppercase text-[#475569]">Lifecycle</div>
                 <div className="font-heading text-sm font-semibold text-[#0A1F44]">
                   Sourcing → Deployment
                 </div>
               </div>
             </div>
-
-            {/* Corner label */}
             <div className="hidden lg:flex absolute -right-2 top-6 flex-col items-end text-[10px] tracking-[0.22em] uppercase text-[#475569]">
               <span className="h-px w-8 bg-[#E2E8F0] mb-2" />
               BVG / Germany

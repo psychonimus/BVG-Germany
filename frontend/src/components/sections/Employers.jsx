@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { useLang } from "@/context/LangContext";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Check } from "lucide-react";
@@ -9,10 +10,6 @@ const IMG =
 
 export default function Employers() {
   const { t } = useLang();
-  const scrollTo = (id) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
 
   return (
     <section
@@ -50,21 +47,23 @@ export default function Employers() {
             </ul>
 
             <div className="mt-10 flex flex-wrap gap-3">
-              <Button
-                data-testid="employer-cta-submit"
-                onClick={() => scrollTo("contact")}
-                className="bvg-btn-primary h-12 px-6 rounded-none bg-white text-[#0A1F44] hover:bg-[#F8F9FA] text-[13px] font-medium tracking-[0.12em] uppercase"
-              >
-                {t.employers.cta1} <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-              <Button
-                data-testid="employer-cta-enquiry"
-                onClick={() => scrollTo("contact")}
-                variant="outline"
-                className="h-12 px-6 rounded-none border-white text-white hover:bg-white hover:text-[#0A1F44] bg-transparent text-[13px] font-medium tracking-[0.12em] uppercase"
-              >
-                {t.employers.cta2}
-              </Button>
+              <Link to="/contact">
+                <Button
+                  data-testid="employer-cta-submit"
+                  className="bvg-btn-primary h-12 px-6 rounded-none bg-white text-[#0A1F44] hover:bg-[#F8F9FA] text-[13px] font-medium tracking-[0.12em] uppercase"
+                >
+                  {t.employers.cta1} <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </Link>
+              <Link to="/contact">
+                <Button
+                  data-testid="employer-cta-enquiry"
+                  variant="outline"
+                  className="h-12 px-6 rounded-none border-white text-white hover:bg-white hover:text-[#0A1F44] bg-transparent text-[13px] font-medium tracking-[0.12em] uppercase"
+                >
+                  {t.employers.cta2}
+                </Button>
+              </Link>
             </div>
           </motion.div>
 
