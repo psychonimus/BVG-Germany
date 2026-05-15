@@ -20,7 +20,29 @@ Premium, corporate, modern, high-trust website for **BVG Germany**, an internati
 - Footer with India HQ + Germany office
 
 ## Implemented (2025-12)
-- **Backend (FastAPI + MongoDB)**
+- **Backend (FastAPI + MongoDB)** — endpoints unchanged, see below.
+- **Frontend (React + Tailwind + shadcn UI + Framer Motion + React Router)**
+
+### Iteration 2 — Multi-page conversion (2025-12)
+- Converted single-page site into 8 routes via `BrowserRouter`:
+  - `/` Home — Hero + About + teaser grid + condensed sections + CTABand
+  - `/about` — Mission / Vision split, leadership trio, Values (4), Heritage timeline, Country presence
+  - `/services` — 3 detailed services with deliverable lists
+  - `/process` — 6-step pipeline with durations + FAQ (shadcn Accordion)
+  - `/employers` — Sectors (4), Why us (4), Engagement models (3), FAQ
+  - `/candidates` — Roles (3), 6-step Journey, Life in Germany (4), FAQ
+  - `/platform` — Dashboard hero + 6 Modules + Security/Trust (3)
+  - `/contact` — Tabs (Employer + Candidate forms) + India/Germany cards
+  - `*` — 404 page
+- Shared `Layout` with scroll-to-top on every route change
+- Shared `PageHeader` with overline + h1 + subtitle + breadcrumb
+- Reusable `CTABand` (hire / apply variants) on every page
+- Header refactored to `NavLink` with path-based active state
+- Footer + brand-logo link to `/`
+- Full EN/DE translations for all new content (`/app/frontend/src/i18n_pages.js`)
+- Testing agent iteration 2: **100% pass** on both backend and frontend
+
+### Iteration 1 — Initial MVP (2025-12)
   - `GET /api/` health
   - `POST /api/enquiries/employer` + `GET /api/enquiries/employer`
   - `POST /api/applications/candidate` + `GET /api/applications/candidate`
